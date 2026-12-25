@@ -370,7 +370,8 @@ export function BriefAgent({ initialPrompt, onClose }: BriefAgentProps) {
         completed: completedCount(answers, briefSteps),
         total: briefSteps.length,
       });
-  const showComposer = !isComplete && (mode === "chat" || Boolean(textStep));
+  // Guided mode has no text step on choice questions, but their options live in the composer.
+  const showComposer = !isComplete && Boolean(textStep ?? choiceStep);
   const composerLocked = busy || (mode === "fsm" && !showTurn);
   // The step the visitor is on: whatever the agent asked to clarify, else the FSM's
   // current question, else the first unanswered slot. Null once the report exists.
@@ -514,7 +515,7 @@ export function BriefAgent({ initialPrompt, onClose }: BriefAgentProps) {
                   }}
                 >
                   {choiceStep && !isComplete && !showEmpty ? (
-                    <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={choiceStep.prompt}>
+                    <div className={cn("flex flex-wrap gap-2", textStep && "mb-3")} role="group" aria-label={choiceStep.prompt}>
                       {choiceStep.options.map((option) => (
                         <button
                           key={option.id}
@@ -535,30 +536,32 @@ export function BriefAgent({ initialPrompt, onClose }: BriefAgentProps) {
                     </div>
                   ) : null}
 
-                  <div className="flex items-end gap-2">
-                    <textarea
-                      id={`${formId}-composer`}
-                      rows={2}
-                      value={draft}
-                      onChange={(event) => { setDraft(event.target.value); setError(null); }}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); submitComposer(); }
-                      }}
-                      placeholder={textStep?.placeholder ?? messages.brief.composerPlaceholder}
-                      className={cn(composerClassName, "min-w-0 flex-1")}
-                      disabled={composerLocked}
-                      aria-invalid={Boolean(error)}
-                      aria-describedby={error ? `${formId}-error` : undefined}
-                    />
-                    <button
-                      type="submit"
-                      disabled={composerLocked}
-                      className={sendButtonClassName}
-                      aria-label={messages.brief.sendAria}
-                    >
-                      <SendIcon />
-                    </button>
-                  </div>
+                  {textStep ? (
+                    <div className="flex items-end gap-2">
+                      <textarea
+                        id={`${formId}-composer`}
+                        rows={2}
+                        value={draft}
+                        onChange={(event) => { setDraft(event.target.value); setError(null); }}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); submitComposer(); }
+                        }}
+                        placeholder={textStep.placeholder}
+                        className={cn(composerClassName, "min-w-0 flex-1")}
+                        disabled={composerLocked}
+                        aria-invalid={Boolean(error)}
+                        aria-describedby={error ? `${formId}-error` : undefined}
+                      />
+                      <button
+                        type="submit"
+                        disabled={composerLocked}
+                        className={sendButtonClassName}
+                        aria-label={messages.brief.sendAria}
+                      >
+                        <SendIcon />
+                      </button>
+                    </div>
+                  ) : null}
                   {error ? (
                     <p id={`${formId}-error`} className="px-1 pt-2 text-sm text-text-brand">
                       {error}
@@ -568,7 +571,7 @@ export function BriefAgent({ initialPrompt, onClose }: BriefAgentProps) {
               ) : null}
 
               {report ? (
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
                   <button
                     type="button"
                     onClick={() => setShowEmailCapture(true)}
@@ -578,10 +581,15 @@ export function BriefAgent({ initialPrompt, onClose }: BriefAgentProps) {
                     {sendLabel(sendState, messages)}
                   </button>
                   {showEmailCapture ? (
-                    <form className="rounded-[18px] border border-border-default bg-surface-raised p-3 sm:col-span-2" onSubmit={(event) => { event.preventDefault(); void sendReport(report); }}>
+                    <form className="rounded-[18px] border border-border-default bg-surface-raised p-3 sm:order-first sm:basis-full" onSubmit={(event) => { event.preventDefault(); void sendReport(report); }}>
                       <p className="text-sm font-semibold text-text-primary">{messages.brief.emailCapture.heading}</p>
                       <p className="mt-1 text-sm text-text-secondary">{messages.brief.emailCapture.body}</p>
-                      <div className="mt-3 flex gap-2"><input type="email" value={email} onChange={(event) => { setEmail(event.target.value); setError(null); }} placeholder={messages.brief.emailCapture.placeholder} className="min-w-0 flex-1 rounded-[12px] border border-border-default bg-surface px-3 py-2 text-sm text-text-primary" /><button type="submit" disabled={sendState === "sending" || sendState === "sent"} className={primaryButtonClassName}>{sendLabel(sendState, messages)}</button></div>
+                      <div className="mt-3 flex gap-2"><input type="email" value={email} onChange={(event) => { setEmail(event.target.value); setError(null); }} placeholder={messages.brief.emailCapture.placeholder} aria-invalid={Boolean(error)} aria-describedby={error ? `${formId}-email-error` : undefined} className="min-w-0 flex-1 rounded-[12px] border border-border-default bg-surface px-3 py-2 text-sm text-text-primary" /><button type="submit" disabled={sendState === "sending" || sendState === "sent"} className={primaryButtonClassName}>{sendLabel(sendState, messages)}</button></div>
+                      {error ? (
+                        <p id={`${formId}-email-error`} role="alert" className="pt-2 text-sm text-text-brand">
+                          {error}
+                        </p>
+                      ) : null}
                     </form>
                   ) : null}
                   <button type="button" onClick={handleSchedule} className={cn(secondaryButtonClassName, "sm:flex-1")}>

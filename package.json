@@ -12,14 +12,14 @@
     "test:brief": "vitest run tests/brief-advisory.test.ts"
   },
   "dependencies": {
-    "@ai-sdk/openai": "4.0.50",
-    "@vercel/analytics": "^2.0.1",
-    "ai": "7.0.83",
+    "@ai-sdk/openai": "4.0.144",
+    "@vercel/analytics": "2.0.1",
+    "ai": "7.1.20",
     "motion": "13.1.1",
-    "next": "16.3.5",
+    "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.3",
@@ -27,9 +27,9 @@
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.3.5",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3",
-    "vitest": "4.1.11"
+    "vitest": "4.1.12"
   }
 }

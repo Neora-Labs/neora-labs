@@ -9,7 +9,7 @@ export const en = {
     description:
       "We design and build reliable software for startups and SMEs in Europe and the United States. Strategy, technology, and close communication in one team.",
     email: "info@neora-labs.com",
-    url: "https://neoralabs.com",
+    url: "https://neora-labs.com",
   },
   navItems: [
     { href: "/servicios", label: "Services" },
