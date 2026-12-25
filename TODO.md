@@ -4,9 +4,9 @@
 
 ## Pendiente detectado (septiembre de 2026)
 
-- [ ] **Brief bloqueado sin OpenAI.** En modo guiado, las preguntas de opción no muestran botones (`showComposer` en `BriefAgent.tsx`): sin `OPENAI_API_KEY`, o si OpenAI falla, nadie puede terminar el brief. Prioridad alta.
+- [x] **Brief bloqueado sin OpenAI.** En modo guiado, las preguntas de opción no muestran botones (`showComposer` en `BriefAgent.tsx`): sin `OPENAI_API_KEY`, o si OpenAI falla, nadie puede terminar el brief. Prioridad alta.
 - [ ] **Mergear a `main`.** Las vulnerabilidades críticas de Next 16.3.1 siguen en `main` (y en producción, si se despliega desde ahí) hasta el merge. Lanzar antes `pnpm build`: no se ha ejecutado tras subir a Next 16.3.5.
-- [ ] **Email inválido sin aviso.** El mensaje de error del formulario de email vive dentro del composer, que está oculto mientras se muestra el informe.
+- [x] **Email inválido sin aviso.** El mensaje de error del formulario de email vive dentro del composer, que está oculto mientras se muestra el informe.
 - [ ] **Scroll bloqueado tras "Hablemos".** Al cerrar la agenda se restaura el `overflow: hidden` del brief: `AgendaProvider` y `HeroStage` guardan y restauran el scroll por separado.
 - [ ] **Redacción del email del informe.** Etiquetas duplicadas ("Diagnóstico: Diagnóstico sobre…", "Riesgos: Riesgo:…") y mayúsculas a mitad de frase.
 - [ ] **Decidir `stage` en la matriz de precios.** `adaptBusinessAnswersToMatrix` lo fija en `"operating"`, así que los multiplicadores de `idea` y `product` nunca se aplican. Cambiarlo mueve los precios.
