@@ -36,7 +36,7 @@ export function buildCompanySignatureHtml(): string {
   return `<div style="font-family:${FONT};font-size:13px;line-height:1.45;color:${COLOR_INK};max-width:420px;">
   <div style="margin:0;padding:0;">
     <div style="margin:0 0 12px 0;">
-      <a href="https://neoralabs.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+      <a href="https://neora-labs.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
         <img src="${LOGO_SRC}" width="160" height="40" alt="Neora Labs" style="display:block;border:0;outline:none;text-decoration:none;width:160px;height:auto;max-width:160px;">
       </a>
     </div>
@@ -48,7 +48,7 @@ export function buildCompanySignatureHtml(): string {
       ${link("mailto:info@neora-labs.com", "info@neora-labs.com")}
     </div>
     <div style="margin:0;line-height:20px;">
-      ${link("https://neoralabs.com", "neoralabs.com")}
+      ${link("https://neora-labs.com", "neora-labs.com")}
     </div>
     ${locationsLine()}
   </div>
@@ -63,7 +63,7 @@ export function buildPersonalSignatureHtml(
   return `<div style="font-family:${FONT};font-size:13px;line-height:1.45;color:${COLOR_INK};max-width:420px;">
   <div style="margin:0;padding:0;overflow:hidden;">
     <div style="float:left;width:48px;margin:2px 14px 0 0;">
-      <a href="https://neoralabs.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+      <a href="https://neora-labs.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
         <img src="${ISOTYPE_SRC}" width="48" height="48" alt="Neora Labs" style="display:block;border:0;outline:none;text-decoration:none;width:48px;height:48px;">
       </a>
     </div>
@@ -81,7 +81,7 @@ export function buildPersonalSignatureHtml(
       <div style="margin:0;line-height:20px;">
         ${link(emailHref, escapeHtml(person.email))}
         <span style="color:${COLOR_MUTED};">&nbsp;·&nbsp;</span>
-        ${link("https://neoralabs.com", "neoralabs.com")}
+        ${link("https://neora-labs.com", "neora-labs.com")}
       </div>
       ${locationsLine()}
     </div>

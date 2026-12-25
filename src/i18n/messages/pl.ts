@@ -9,7 +9,7 @@ export const pl = {
     description:
       "Projektujemy i budujemy niezawodne oprogramowanie dla startupów i MŚP w Europie i Stanach Zjednoczonych. Strategia, technologia i bliska komunikacja w jednym zespole.",
     email: "info@neora-labs.com",
-    url: "https://neoralabs.com",
+    url: "https://neora-labs.com",
   },
   navItems: [
     { href: "/servicios", label: "Usługi" },
